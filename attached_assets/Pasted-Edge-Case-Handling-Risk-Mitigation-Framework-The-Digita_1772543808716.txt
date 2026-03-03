@@ -1,0 +1,157 @@
+Edge Case Handling & Risk Mitigation Framework
+
+The Digital Afterlife Locker system is designed with a comprehensive multi-layer risk mitigation architecture to address critical edge cases across user activity, death verification, nominee management, security, data handling, infrastructure reliability, and legal compliance.
+
+Below are the identified edge cases and their corresponding solutions.
+
+1️⃣ User Activity Related Edge Cases
+1. User Alive but Inactive
+
+Problem: User may be alive but inactive due to travel, hospitalization, or personal reasons.
+Solution: Multi-stage alive verification (email/SMS/app alerts + grace period) before any data release.
+
+2. Background App Activity
+
+Problem: Auto-sync or background processes may falsely reset inactivity.
+Solution: Trust score-based activity filtering. Only verified human authentication resets inactivity.
+
+3. Stolen Phone Activity
+
+Problem: Unauthorized person logs in from stolen device.
+Solution: Device binding + OTP verification + new device approval.
+
+4. Fake Login (Bot/API Attack)
+
+Problem: Automated scripts attempt to reset inactivity.
+Solution: CAPTCHA, rate limiting, anomaly detection, and trust validation.
+
+5. Device Change
+
+Problem: User switches to new phone.
+Solution: New device requires OTP verification before activity is trusted.
+
+6. App Uninstall
+
+Problem: User removes app but remains alive.
+Solution: Backend-based activity monitoring independent of app installation.
+
+2️⃣ Death Verification Related Edge Cases
+7. Fake Death Claim
+
+Problem: Nominee falsely claims user is deceased.
+Solution: Mandatory death certificate upload + OTP verification + 72-hour safety hold.
+
+8. Sudden Death Before Inactivity Period
+
+Problem: User dies before inactivity threshold completes.
+Solution: Emergency Fast-Track Release Protocol (EFRP) with document validation.
+
+9. Emergency Data Requirement
+
+Problem: Family requires urgent access.
+Solution: Emergency release mode with verification + anti-fraud delay.
+
+10. Fake Death Certificate
+
+Problem: Forged documents submitted.
+Solution: Document validation checks + optional manual/admin review.
+
+3️⃣ Nominee Related Edge Cases
+11. Wrong Nominee Contact Details
+
+Problem: Incorrect email/phone entered.
+Solution: OTP verification during nominee registration + periodic re-verification.
+
+12. Nominee Email Hacked
+
+Problem: Unauthorized access attempt.
+Solution: Multi-factor authentication + expiring access links.
+
+13. Multiple Nominee Conflict
+
+Problem: Disputes among nominees.
+Solution: Predefined inheritance model (Primary / Percentage / Parallel) + audit logs.
+
+14. Nominee Deceased
+
+Problem: Primary nominee unavailable.
+Solution: Priority-based fallback system.
+
+15. Nominee Unreachable
+
+Problem: Contact inactive.
+Solution: Automatic escalation to next verified nominee.
+
+16. User Changes Primary Nominee
+
+Problem: Secure override required.
+Solution: OTP confirmation + cooling period + audit logging.
+
+4️⃣ Security Edge Cases
+17. Account Hacked
+
+Problem: Attacker modifies nominee settings.
+Solution: 2FA + change alerts + cooling period before changes apply.
+
+18. Admin Misuse
+
+Problem: Internal access abuse.
+Solution: Zero-knowledge encryption; admins cannot decrypt user data.
+
+19. Data Leak / Server Breach
+
+Problem: Database compromise.
+Solution: End-to-end AES-256 encryption + encrypted cloud storage.
+
+20. Time Manipulation
+
+Problem: User changes device clock.
+Solution: Server-side UTC time validation only.
+
+5️⃣ Data Handling Edge Cases
+21. Partial Data Sharing
+
+Problem: Different assets require different beneficiaries.
+Solution: Category-based inheritance controls.
+
+22. Delete-on-Death
+
+Problem: Sensitive files must not be shared.
+Solution: “Delete on Death” classification option.
+
+23. Data Corruption
+
+Problem: File integrity compromised.
+Solution: Hash-based integrity verification + periodic validation.
+
+6️⃣ System & Infrastructure Edge Cases
+24. Server Crash
+
+Problem: Downtime during release.
+Solution: High-availability architecture + failover systems.
+
+25. Backup Failure
+
+Problem: Permanent data loss risk.
+Solution: Multi-region cloud backups + redundancy.
+
+26. Long-Term Unused Account
+
+Problem: Years of inactivity.
+Solution: Annual life confirmation + archival monitoring.
+
+7️⃣ Legal & Ethical Edge Cases
+27. Family Legal Dispute
+
+Problem: Court involvement.
+Solution: Audit logs + legal compliance module + court order validation.
+
+28. User Divorce After Nominee Setup
+
+Problem: Nominee outdated.
+Solution: User-controlled nominee update + annual review reminder.
+
+29. User Changes Mind After Release Trigger
+
+Problem: Last-minute recovery needed.
+Solution: Final grace period; any verified login cancels release.ippudu unna website lo ee edgecases anni clear ayyela na website ni buildchey

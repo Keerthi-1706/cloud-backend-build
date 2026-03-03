@@ -1,0 +1,111 @@
+I want to build an Android application called Digital Afterlife Locker.
+
+This app is a secure digital legacy management system that automates what happens to a user's sensitive data in situations like prolonged inactivity, confirmed death, device theft, or forgotten PIN.
+
+The application must include the following features:
+
+User registration with email-based authentication.
+
+Nominee setup screen with the following fields:
+
+Nominee Name
+
+Nominee Phone
+
+Nominee Email
+
+Relationship (Dropdown with options: Father, Mother, Brother, Sister, Husband, Wife, Son, Daughter, Friend, Relative, Other)
+
+A CheckBox labeled: “Enable Emergency Contact Alerts”
+
+Inactivity monitoring section with:
+
+Duration selection (1 month, 3 months, 6 months, 1 year)
+
+A CheckBox labeled: “Enable Inactivity Monitoring”
+
+Emergency settings screen with three CheckBoxes:
+
+Enable Theft Detection Mode
+
+Enable Forgotten PIN Recovery
+
+Enable Distress Mode
+
+AES-256 encryption for all sensitive data including:
+
+Notes
+
+Passwords
+
+Bank details
+
+Personal messages
+
+Secure local storage using Android Keystore and EncryptedSharedPreferences.
+
+Encrypted cloud backup using Firebase.
+
+Split-key recovery mechanism:
+
+Half encryption key stored securely in cloud
+
+Half provided to user as recovery key
+
+Inactivity trigger workflow:
+
+Send reminder notifications
+
+Grace period
+
+Nominee verification
+
+Controlled encrypted data release
+
+Behavioral anomaly detection (basic simulation using rule-based or Random Forest logic).
+
+Technical requirements:
+
+Language: Java
+
+Minimum SDK: 24
+
+Proper folder structure (activities, models, utils, services)
+
+Separate EncryptionUtil class
+
+Firebase integration
+
+Dashboard displaying:
+
+User name
+
+Status (Active/Inactive)
+
+Inactivity duration
+
+Security modes status
+
+Nominee summary
+
+Generate:
+
+Folder structure
+
+Sample LoginActivity code
+
+Nominee Spinner implementation
+
+CheckBox handling code
+
+AES encryption example
+
+Firebase integration steps
+
+Dashboard XML layout
+
+Data flow architecture explanation
+
+The solution should be secure, realistic, and hackathon-ready.
+
+🔥 Ippudu prompt complete ga correct.

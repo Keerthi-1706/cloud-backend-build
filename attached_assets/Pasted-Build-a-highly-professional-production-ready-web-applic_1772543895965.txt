@@ -1,0 +1,135 @@
+Build a highly professional, production-ready web application called DAL – Digital Afterlife Locker.
+
+The design must be modern, minimal, and premium (similar to Stripe, Notion, or Apple dashboard UI). Use a dark theme by default with smooth animations and soft shadows. Ensure perfect alignment, spacing, rounded corners, and clean typography.
+
+---
+
+CORE FEATURES
+
+1) AUTHENTICATION & SECURITY
+
+- Secure Login & Signup
+- Two-Factor Authentication (Email OTP)
+- Encrypted password storage (bcrypt)
+- AES-256 encryption for vault data
+- Auto logout after inactivity
+- Login history (Device, Location, Time)
+- Failed login attempt counter
+- Activity logs page
+
+---
+
+2) DASHBOARD (Main Page)
+
+- Welcome header with user name and profile avatar
+- Circular Security Score progress indicator
+- Last Activity with live timestamp
+- Inactivity Countdown Timer (Dead Man Switch)
+- Confirm "I'm Alive" button
+- Account Health Meter
+- AI Risk Prediction score (based on inactivity & behavior)
+
+---
+
+3) SECURITY MODES
+
+- Theft Detection Mode (suspicious login alerts)
+- Forgotten PIN Recovery
+- Distress Mode (Emergency trigger)
+- Emergency alert history
+- Configure toggle switches with smooth animations
+
+---
+
+4) NOMINEE MANAGEMENT
+
+- Add/Edit Nominee
+- OTP verification before nominee approval
+- Nominee approval workflow before vault unlock
+- Emergency contact alerts system
+
+---
+
+5) SECURE VAULT
+   Encrypted storage sections:
+
+- Notes
+- Passwords
+- Bank Details
+- Scheduled Messages
+- Personal Documents upload
+
+Each vault item must:
+
+- Be encrypted
+- Have edit/delete options
+- Have last modified timestamp
+- Show access history
+
+---
+
+6) DEAD MAN SWITCH SYSTEM
+
+- User sets inactivity threshold (1 month / 3 months / 6 months)
+- If inactive beyond threshold:
+  → Send email warning
+  → Notify nominee
+  → Release scheduled messages
+- Display live countdown on dashboard
+
+---
+
+7) ANALYTICS & MONITORING
+
+- Risk Level Indicator (Low / Medium / High)
+- Security Strength Meter
+- Emergency Trigger Logs
+- User Activity Graph
+
+---
+
+8) UI ENHANCEMENTS
+
+- Dark/Light mode toggle
+- Toast notifications (Success / Error)
+- Smooth page transitions
+- Loading animations
+- Responsive design (Mobile + Desktop)
+
+---
+
+9) LANDING PAGE (Before Login)
+
+- Hero section with tagline:
+  "Your Digital Legacy, Protected Beyond Life."
+- Feature highlights
+- How it works (3 step explanation)
+- Pricing plans (Free / Premium / Enterprise)
+- Testimonials section
+- FAQ section
+- Contact section
+- Footer with Privacy Policy & Terms
+
+---
+
+10) ADMIN PANEL (Optional but Professional)
+
+- View total users
+- View flagged accounts
+- Monitor emergency triggers
+- Analytics dashboard
+
+---
+
+TECH STACK REQUIREMENTS
+
+- Clean modular code structure
+- Proper backend API separation
+- Role-based access control
+- Secure database schema
+- Production-ready deployment structure
+
+The application must look and feel like a real startup-level SaaS product, not a student project.
+Use smooth UI, strong security design, and premium branding.
+
+Ensure everything is secure, scalable, and professional.
