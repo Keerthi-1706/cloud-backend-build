@@ -32,19 +32,37 @@ const THRESHOLDS = [
 ];
 
 function SecurityModeRow({
-  icon, title, subtitle, value, onChange, color, dangerous,
+  icon,
+  title,
+  subtitle,
+  value,
+  onChange,
+  color,
+  dangerous,
 }: {
-  icon: string; title: string; subtitle: string;
-  value: boolean; onChange: (v: boolean) => void; color: string; dangerous?: boolean;
+  icon: string;
+  title: string;
+  subtitle: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+  color: string;
+  dangerous?: boolean;
 }) {
   const opacity = useSharedValue(value ? 1 : 0.7);
   useEffect(() => { opacity.value = withTiming(value ? 1 : 0.7, { duration: 200 }); }, [value]);
   const animStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
+  const activeColor = dangerous && value ? DAL_COLORS.danger : color;
+
+  const handleChange = (v: boolean) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    onChange(v);
+  };
+
   return (
     <Animated.View style={[styles.modeRow, animStyle]}>
-      <View style={[styles.modeIconBox, { backgroundColor: (dangerous && value ? DAL_COLORS.danger : color) + "15" }]}>
-        <Ionicons name={icon as any} size={20} color={dangerous && value ? DAL_COLORS.danger : color} />
+      <View style={[styles.modeIconBox, { backgroundColor: activeColor + "15" }]}>
+        <Ionicons name={icon as any} size={20} color={activeColor} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.modeTitle}>{title}</Text>
@@ -52,9 +70,9 @@ function SecurityModeRow({
       </View>
       <Switch
         value={value}
-        onValueChange={(v) => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); onChange(v); }}
-        trackColor={{ false: DAL_COLORS.border, true: (dangerous && v ? DAL_COLORS.danger : color) + "66" }}
-        thumbColor={value ? (dangerous ? DAL_COLORS.danger : color) : DAL_COLORS.textMuted}
+        onValueChange={handleChange}
+        trackColor={{ false: DAL_COLORS.border, true: activeColor + "66" }}
+        thumbColor={value ? activeColor : DAL_COLORS.textMuted}
       />
     </Animated.View>
   );
