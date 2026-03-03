@@ -10,6 +10,7 @@ import {
   getVaultItems, createVaultItem, updateVaultItem, deleteVaultItem,
   getSecurityModes, updateSecurityModes,
   addActivityLog, getActivityLogs,
+  getVaultMedia, getVaultMediaFile, createVaultMedia, deleteVaultMedia,
 } from "./storage";
 
 declare module "express-session" {
@@ -260,6 +261,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(logs);
     } catch (err) {
       res.status(500).json({ message: "Failed to get activity logs" });
+    }
+  });
+
+  // Vault media — list (no file_data, just metadata + thumbnail)
+  app.get("/api/vault/media", requireAuth as any, async (req, res) => {
+    try {
+      const mediaType = req.query.mediaType as string | undefined;
+      const items = await getVaultMedia(req.session.userId!, mediaType);
+      res.json(items);
+    } catch (err) {
+      res.status(500).json({ message: "Failed to get media" });
+    }
+  });
+
+  // Vault media — upload (base64 body, max ~50 MB JSON payload handled by express.json limit below)
+  app.post("/api/vault/media", requireAuth as any, async (req, res) => {
+    try {
+      const { title, fileName, mimeType, fileSize, mediaType, fileData, thumbnailData } = req.body;
+      if (!title || !fileData || !mediaType) {
+        return res.status(400).json({ message: "title, fileData and mediaType are required" });
+      }
+      const item = await createVaultMedia(req.session.userId!, {
+        title, fileName: fileName || "file", mimeType: mimeType || "application/octet-stream",
+        fileSize: fileSize || 0, mediaType, fileData, thumbnailData,
+      });
+      res.status(201).json(item);
+    } catch (err) {
+      console.error("Media upload error:", err);
+      res.status(500).json({ message: "Failed to upload media" });
+    }
+  });
+
+  // Vault media — serve file data (returns base64 string)
+  app.get("/api/vault/media/:id/file", requireAuth as any, async (req, res) => {
+    try {
+      const item = await getVaultMediaFile(parseInt(req.params.id), req.session.userId!);
+      if (!item) return res.status(404).json({ message: "Not found" });
+      // Send as data URI directly
+      res.json({ dataUri: `data:${item.mimeType};base64,${item.fileData}`, mimeType: item.mimeType });
+    } catch (err) {
+      res.status(500).json({ message: "Failed to fetch file" });
+    }
+  });
+
+  // Vault media — delete
+  app.delete("/api/vault/media/:id", requireAuth as any, async (req, res) => {
+    try {
+      await deleteVaultMedia(parseInt(req.params.id), req.session.userId!);
+      res.json({ message: "Deleted" });
+    } catch (err) {
+      res.status(500).json({ message: "Failed to delete media" });
     }
   });
 

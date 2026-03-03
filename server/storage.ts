@@ -269,3 +269,76 @@ export async function getActivityLogs(userId: number): Promise<ActivityLog[]> {
     device: r.device, ipAddress: r.ip_address, createdAt: r.created_at,
   }));
 }
+
+// ── Vault Media ──────────────────────────────────────────────────────────────
+
+export type VaultMedia = {
+  id: number;
+  userId: number;
+  title: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  mediaType: "image" | "video";
+  fileData: string;
+  thumbnailData: string | null;
+  createdAt: Date;
+};
+
+function mapMedia(r: Record<string, unknown>): VaultMedia {
+  return {
+    id: r.id as number,
+    userId: r.user_id as number,
+    title: r.title as string,
+    fileName: r.file_name as string,
+    mimeType: r.mime_type as string,
+    fileSize: r.file_size as number,
+    mediaType: r.media_type as "image" | "video",
+    fileData: r.file_data as string,
+    thumbnailData: r.thumbnail_data as string | null,
+    createdAt: r.created_at as Date,
+  };
+}
+
+export async function getVaultMedia(userId: number, mediaType?: string): Promise<Omit<VaultMedia, "fileData">[]> {
+  let query = `SELECT id, user_id, title, file_name, mime_type, file_size, media_type, thumbnail_data, created_at FROM vault_media WHERE user_id=$1`;
+  const params: unknown[] = [userId];
+  if (mediaType) { query += ` AND media_type=$2`; params.push(mediaType); }
+  query += ` ORDER BY created_at DESC`;
+  const result = await pool.query(query, params);
+  return result.rows.map((r) => ({ ...mapMedia({ ...r, file_data: "" }), fileData: "" }));
+}
+
+export async function getVaultMediaFile(id: number, userId: number): Promise<VaultMedia | null> {
+  const result = await pool.query(
+    `SELECT * FROM vault_media WHERE id=$1 AND user_id=$2`,
+    [id, userId]
+  );
+  if (!result.rows[0]) return null;
+  return mapMedia(result.rows[0]);
+}
+
+export async function createVaultMedia(
+  userId: number,
+  data: {
+    title: string;
+    fileName: string;
+    mimeType: string;
+    fileSize: number;
+    mediaType: string;
+    fileData: string;
+    thumbnailData?: string;
+  }
+): Promise<Omit<VaultMedia, "fileData">> {
+  const result = await pool.query(
+    `INSERT INTO vault_media (user_id, title, file_name, mime_type, file_size, media_type, file_data, thumbnail_data)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id, user_id, title, file_name, mime_type, file_size, media_type, thumbnail_data, created_at`,
+    [userId, data.title, data.fileName, data.mimeType, data.fileSize, data.mediaType, data.fileData, data.thumbnailData || null]
+  );
+  return { ...mapMedia({ ...result.rows[0], file_data: "" }), fileData: "" };
+}
+
+export async function deleteVaultMedia(id: number, userId: number): Promise<void> {
+  await pool.query(`DELETE FROM vault_media WHERE id=$1 AND user_id=$2`, [id, userId]);
+}
+
