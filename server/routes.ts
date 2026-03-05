@@ -11,6 +11,8 @@ import {
   getSecurityModes, updateSecurityModes,
   addActivityLog, getActivityLogs,
   getVaultMedia, getVaultMediaFile, createVaultMedia, deleteVaultMedia,
+  getNomineeByEmail, createNomineePortalSession, getNomineePortalSession,
+  getNomineeOwnerVaultItems,
 } from "./storage";
 
 declare module "express-session" {

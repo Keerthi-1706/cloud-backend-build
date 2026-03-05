@@ -1,0 +1,43 @@
+Analyze my project carefully.
+
+My current project is built as a mobile app using Expo React Native.
+I want to convert this project into a website that runs in the browser.
+
+Important requirements:
+
+1. Do not change the UI design, features, or functionality.
+2. Convert all React Native components (View, Text, ScrollView, TouchableOpacity, etc.) into React web components (div, p, button, etc.).
+3. Remove Expo-specific dependencies and replace them with web-compatible alternatives.
+4. Ensure the project runs using React + Vite (or Next.js) for web.
+5. Keep the same folder structure for frontend components as much as possible.
+6. The backend (Node.js / Express / PostgreSQL) should remain unchanged and continue running on the same API endpoints.
+7. Fix routing so pages work correctly in the browser.
+8. Make sure the final result runs with:
+
+npm install
+npm run dev
+
+9. Provide the updated folder structure and all modified files.
+
+The final result should be a fully working website version of the app, with the same design and functionality.Analyze my project carefully.
+
+My current project is built as a mobile app using Expo React Native.
+I want to convert this project into a website that runs in the browser.
+
+Important requirements:
+
+1. Do not change the UI design, features, or functionality.
+2. Convert all React Native components (View, Text, ScrollView, TouchableOpacity, etc.) into React web components (div, p, button, etc.).
+3. Remove Expo-specific dependencies and replace them with web-compatible alternatives.
+4. Ensure the project runs using React + Vite (or Next.js) for web.
+5. Keep the same folder structure for frontend components as much as possible.
+6. The backend (Node.js / Express / PostgreSQL) should remain unchanged and continue running on the same API endpoints.
+7. Fix routing so pages work correctly in the browser.
+8. Make sure the final result runs with:
+
+npm install
+npm run dev
+
+9. Provide the updated folder structure and all modified files.
+
+The final result should be a fully working website version of the app, with the same design and functionality.

@@ -270,6 +270,79 @@ export async function getActivityLogs(userId: number): Promise<ActivityLog[]> {
   }));
 }
 
+// ── Nominee Portal ────────────────────────────────────────────────────────────
+
+export type NomineePortalSession = {
+  token: string;
+  nomineeId: number;
+  nomineeName: string;
+  nomineeEmail: string;
+  ownerId: number;
+  ownerUsername: string;
+  ownerEmail: string;
+  ownerLastAliveCheck: Date;
+  ownerInactivityThreshold: string;
+  ownerInactivityEnabled: boolean;
+};
+
+export async function getNomineeByEmail(
+  email: string
+): Promise<{ nomineeId: number; userId: number; name: string } | null> {
+  const result = await pool.query(
+    `SELECT id, user_id, name FROM nominees WHERE LOWER(email)=LOWER($1) LIMIT 1`,
+    [email]
+  );
+  if (!result.rows[0]) return null;
+  return { nomineeId: result.rows[0].id, userId: result.rows[0].user_id, name: result.rows[0].name };
+}
+
+export async function createNomineePortalSession(nomineeId: number): Promise<string> {
+  const token = Array.from({ length: 64 }, () =>
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 62)]
+  ).join("");
+  await pool.query(`DELETE FROM nominee_portal_sessions WHERE nominee_id=$1`, [nomineeId]);
+  await pool.query(
+    `INSERT INTO nominee_portal_sessions (nominee_id, token, expires_at) VALUES ($1,$2,NOW()+INTERVAL '24 hours')`,
+    [nomineeId, token]
+  );
+  return token;
+}
+
+export async function getNomineePortalSession(token: string): Promise<NomineePortalSession | null> {
+  const result = await pool.query(
+    `SELECT s.token, s.nominee_id,
+            n.name AS nominee_name, n.email AS nominee_email,
+            u.id AS owner_id, u.username AS owner_username, u.email AS owner_email,
+            u.last_alive_check, u.inactivity_threshold, u.inactivity_enabled
+     FROM nominee_portal_sessions s
+     JOIN nominees n ON n.id = s.nominee_id
+     JOIN users u ON u.id = n.user_id
+     WHERE s.token=$1 AND s.expires_at>NOW()`,
+    [token]
+  );
+  if (!result.rows[0]) return null;
+  const r = result.rows[0];
+  return {
+    token: r.token, nomineeId: r.nominee_id,
+    nomineeName: r.nominee_name, nomineeEmail: r.nominee_email,
+    ownerId: r.owner_id, ownerUsername: r.owner_username, ownerEmail: r.owner_email,
+    ownerLastAliveCheck: r.last_alive_check,
+    ownerInactivityThreshold: r.inactivity_threshold,
+    ownerInactivityEnabled: r.inactivity_enabled,
+  };
+}
+
+export async function getNomineeOwnerVaultItems(userId: number): Promise<VaultItem[]> {
+  const result = await pool.query(
+    `SELECT * FROM vault_items WHERE user_id=$1 ORDER BY last_modified DESC`,
+    [userId]
+  );
+  return result.rows.map((r) => ({
+    id: r.id, userId: r.user_id, type: r.type, title: r.title,
+    encryptedData: r.encrypted_data, lastModified: r.last_modified, createdAt: r.created_at,
+  }));
+}
+
 // ── Vault Media ──────────────────────────────────────────────────────────────
 
 export type VaultMedia = {
